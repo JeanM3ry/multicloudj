@@ -1,5 +1,32 @@
 # Changelog
 
+## [0.5.0](https://github.com/JeanM3ry/multicloudj/compare/multicloudj-v0.4.17...multicloudj-v0.5.0) (2026-12-09)
+
+
+### Features
+
+* **dbcredentials:** add AWS IAM database credentials client ([#783](https://github.com/JeanM3ry/multicloudj/issues/783)) ([99a2963](https://github.com/JeanM3ry/multicloudj/commit/99a2963f2060a1919ac1fcef9b6bc8592ed90bea))
+* **dbcredentials:** add GCP and Ali credential providers ([#804](https://github.com/JeanM3ry/multicloudj/issues/804)) ([5f7abd9](https://github.com/JeanM3ry/multicloudj/commit/5f7abd9c8f3297adcfe653898922a86aada94fc1))
+
+
+### Blob Store
+
+* add deleteTags to blobstore interface ([#779](https://github.com/JeanM3ry/multicloudj/issues/779)) ([3f89d32](https://github.com/JeanM3ry/multicloudj/commit/3f89d326c5ee5d5eef002d8eb86674540d108521))
+* add opt-in single-request upload for small GCP blobs ([#790](https://github.com/JeanM3ry/multicloudj/issues/790)) ([738c971](https://github.com/JeanM3ry/multicloudj/commit/738c9714c064f4a3d33ee8922b7a58a856b27c04))
+* fix GCP multipart and async error classification ([#777](https://github.com/JeanM3ry/multicloudj/issues/777)) ([505b78d](https://github.com/JeanM3ry/multicloudj/commit/505b78d33e00d9ba2ce8bced17d09e6bc8bbfde7))
+* probe GCP bucket only when delete reports a missing object ([#785](https://github.com/JeanM3ry/multicloudj/issues/785)) ([b5bd951](https://github.com/JeanM3ry/multicloudj/commit/b5bd9510e1ef12c70eaf7016a8af828fc5c6496c))
+
+
+### PubSub
+
+* add gRPC transport opt-in for GCP pubsub ([#781](https://github.com/JeanM3ry/multicloudj/issues/781)) ([787ead6](https://github.com/JeanM3ry/multicloudj/commit/787ead645775ba910a434747a81303117dc24dc1))
+* remove unused blob-gcp dependency from pubsub-gcp ([#784](https://github.com/JeanM3ry/multicloudj/issues/784)) ([f532a49](https://github.com/JeanM3ry/multicloudj/commit/f532a49772b2d4f95176359201912667a7250400))
+
+
+### Registry
+
+* add retry configuration support for AWS ([#778](https://github.com/JeanM3ry/multicloudj/issues/778)) ([440b06f](https://github.com/JeanM3ry/multicloudj/commit/440b06ff831be749dff99ed28df7184ca59da611))
+
 ## [0.4.17](https://github.com/salesforce/multicloudj/compare/multicloudj-v0.4.16...multicloudj-v0.4.17) (2026-11-20)
 
 
