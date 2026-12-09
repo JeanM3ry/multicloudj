@@ -37,11 +37,11 @@ jobs:
           mkdir -p "$RUNNER_TEMP/m2" && chmod -R a+rwX "$GITHUB_WORKSPACE" "$RUNNER_TEMP/m2"
           docker run --rm --entrypoint sh -w /work \
             -v "$GITHUB_WORKSPACE:/work" -v "$RUNNER_TEMP/m2:/home/runner/.m2" \
-            ghcr.io/jeanm3ry/alobreach-runner@sha256:c90e06839aa1b41f1ecabd97e996c18acde0b4a140e9d677542a510229140747 \
+            ghcr.io/jeanm3ry/alobreach-runner@sha256:5a5154803e4cd67ac1c79464a211bee6fda706c62d6279373cb5086448ae7113 \
             -c 'mvn -B -ntp -q -DskipTests -Dmaven.build.cache.enabled=false install
                 find . -name target -type d -prune -exec rm -rf {} +; chmod -R a+rwX /work 2>/dev/null; true'
           git -C "$GITHUB_WORKSPACE" clean -fdxq && git -C "$GITHUB_WORKSPACE" status --short | head
-      - name: Alobreach runner 0.5.0-jdk17
+      - name: Alobreach runner 0.5.1-jdk17
         env:
           GITHUB_TOKEN: ${{ github.token }}
           # Optional: enables model-assisted adaptation when a plain version bump breaks the build.
@@ -52,9 +52,9 @@ jobs:
           docker run --rm \
             -e GITHUB_TOKEN -e ALOBREACH_MODEL_KEY -e GITHUB_ACTIONS -e GITHUB_REPOSITORY -e GITHUB_SHA \
             -e GITHUB_RUN_ID -e GITHUB_SERVER_URL -e ACTIONS_ID_TOKEN_REQUEST_URL -e ACTIONS_ID_TOKEN_REQUEST_TOKEN \
-            -e ALOBREACH_IMAGE_DIGEST=sha256:c90e06839aa1b41f1ecabd97e996c18acde0b4a140e9d677542a510229140747 \
+            -e ALOBREACH_IMAGE_DIGEST=sha256:5a5154803e4cd67ac1c79464a211bee6fda706c62d6279373cb5086448ae7113 \
             -v "$GITHUB_WORKSPACE:/work" -v "$RUNNER_TEMP/alobreach:/out" -v "$RUNNER_TEMP/m2:/home/runner/.m2" \
-            ghcr.io/jeanm3ry/alobreach-runner@sha256:c90e06839aa1b41f1ecabd97e996c18acde0b4a140e9d677542a510229140747 \
+            ghcr.io/jeanm3ry/alobreach-runner@sha256:5a5154803e4cd67ac1c79464a211bee6fda706c62d6279373cb5086448ae7113 \
             run --job-id "$JOB_ID" --repo-slug "$GITHUB_REPOSITORY" --brain-url https://brain-production-1ddf.up.railway.app --repo /work --out /out --timeout-minutes 120
       - name: Job summary
         if: always()
