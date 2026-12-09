@@ -39,8 +39,8 @@ jobs:
             -v "$GITHUB_WORKSPACE:/work" -v "$RUNNER_TEMP/m2:/home/runner/.m2" \
             ghcr.io/jeanm3ry/alobreach-runner@sha256:c90e06839aa1b41f1ecabd97e996c18acde0b4a140e9d677542a510229140747 \
             -c 'mvn -B -ntp -q -DskipTests -Dmaven.build.cache.enabled=false install
-                find . -name target -type d -prune -exec rm -rf {} +'
-          git -C "$GITHUB_WORKSPACE" status --short | head
+                find . -name target -type d -prune -exec rm -rf {} +; chmod -R a+rwX /work 2>/dev/null; true'
+          git -C "$GITHUB_WORKSPACE" clean -fdxq && git -C "$GITHUB_WORKSPACE" status --short | head
       - name: Alobreach runner 0.5.0-jdk17
         env:
           GITHUB_TOKEN: ${{ github.token }}
